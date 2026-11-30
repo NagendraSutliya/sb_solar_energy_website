@@ -16,6 +16,8 @@ import quotesRouter from './routes/quotes.js';
 import authRouter from './routes/auth.js';
 import complaintsRouter from './routes/complaints.js';
 import usersRouter from './routes/users.js';
+import newsRouter from './routes/news.js';
+import uploadRouter from './routes/upload.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,8 +33,15 @@ app.use(cors({
   origin: true,
   credentials: true,
 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '15mb' }));
+app.use(express.urlencoded({ extended: true, limit: '15mb' }));
+
+// Serve uploaded media files statically
+const uploadsDir = path.resolve(__dirname, 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+app.use('/uploads', express.static(uploadsDir));
 
 // Health Check Route
 app.get('/api/health', (req, res) => {
@@ -54,6 +63,8 @@ app.use('/api/quotes', quotesRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/complaints', complaintsRouter);
 app.use('/api/users', usersRouter);
+app.use('/api/news', newsRouter);
+app.use('/api/upload', uploadRouter);
 
 // Serve frontend static build in production (MilesWeb / Node hosting)
 const frontendDistPath = path.resolve(__dirname, '../frontend/dist');

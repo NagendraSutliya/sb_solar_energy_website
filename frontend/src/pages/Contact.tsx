@@ -42,7 +42,11 @@ const Contact = () => {
       setVendors(getStoredVendors());
     };
     window.addEventListener('sb-vendors-updated', handleUpdate);
-    return () => window.removeEventListener('sb-vendors-updated', handleUpdate);
+    window.addEventListener('storage', handleUpdate);
+    return () => {
+      window.removeEventListener('sb-vendors-updated', handleUpdate);
+      window.removeEventListener('storage', handleUpdate);
+    };
   }, []);
 
   const districtCounts = useMemo(() => {
@@ -112,8 +116,8 @@ const Contact = () => {
   };
 
   const filteredVendors = vendors.filter(vendor => {
-    // Only display Approved vendors in public directory
-    if (vendor.status && vendor.status !== 'Approved') return false;
+    // Only display Approved vendors in public directory (Pending/Rejected are excluded until Admin approval)
+    if (vendor.status !== 'Approved') return false;
 
     // Filter by partnership type
     if (selectedType !== 'all') {

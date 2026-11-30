@@ -35,7 +35,7 @@ const VendorRegistration = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Save locally to localStorage so it is immediately recorded in database and visible in Admin & Vendor search
+    // Save locally to localStorage with Pending status for Admin review
     try {
       saveVendor({
         name: formData.companyName,
@@ -46,7 +46,7 @@ const VendorRegistration = () => {
         state: formData.state,
         district: formData.district,
         businessType: formData.businessType as any,
-        status: 'Approved',
+        status: 'Pending',
       });
     } catch (localErr) {
       console.warn("Could not save to localStorage:", localErr);
@@ -95,7 +95,7 @@ const VendorRegistration = () => {
       await response.json().catch(() => ({ success: true }));
 
       setSubmitStatus('success');
-      setStatusMessage("Enrollment application registered successfully! Your profile is now saved.");
+      setStatusMessage("Enrollment application submitted successfully! Your application has been sent to the Admin Portal for verification & approval.");
       setFormData({
         companyName: '',
         contactPerson: '',
@@ -109,7 +109,7 @@ const VendorRegistration = () => {
     } catch (error) {
       // Even if network fails, the local registration was successful
       setSubmitStatus('success');
-      setStatusMessage("Enrollment application saved locally! Our team will contact you shortly.");
+      setStatusMessage("Enrollment application submitted! Your request has been recorded for admin review.");
       setFormData({
         companyName: '',
         contactPerson: '',

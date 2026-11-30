@@ -58,6 +58,51 @@ if ($method === 'GET') {
     exit();
 }
 
+if ($method === 'POST') {
+    $name = trim($input['name'] ?? '');
+    $contact = trim($input['contact'] ?? ($input['phone'] ?? ''));
+    if (!$name || !$contact) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Vendor name and contact number are required']);
+        exit();
+    }
+
+    $contactPerson = trim($input['contactPerson'] ?? ($input['contact_person'] ?? ''));
+    $email = trim($input['email'] ?? '');
+    $address = trim($input['address'] ?? '');
+    $state = trim($input['state'] ?? 'Rajasthan');
+    $district = trim($input['district'] ?? '');
+    $businessType = trim($input['businessType'] ?? ($input['business_type'] ?? 'dealer'));
+    $status = trim($input['status'] ?? 'Pending');
+    $rating = (float)($input['rating'] ?? 5.0);
+    $tags = !empty($input['tags']) ? (is_array($input['tags']) ? json_encode($input['tags']) : $input['tags']) : json_encode(['Channel Partner', 'Website Enrollment']);
+    $vendorCode = 'v-' . time();
+
+    try {
+        $stmt = $pdo->prepare("
+            INSERT INTO vendors (vendor_code, name, contact_person, email, contact, address, state, district, business_type, rating, status, tags, is_official_hub)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+        ");
+        $stmt->execute([$vendorCode, $name, $contactPerson, $email, $contact, $address, $state, $district, $businessType, $rating, $status, $tags]);
+        $newId = $pdo->lastInsertId();
+
+        echo json_encode([
+            'success' => true,
+            'message' => 'Vendor registered successfully',
+            'data' => [
+                'id' => $vendorCode,
+                'dbId' => (int)$newId,
+                'name' => $name,
+                'status' => $status
+            ]
+        ]);
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit();
+}
+
 if ($method === 'PUT') {
     $id = $_GET['id'] ?? ($input['id'] ?? null);
     if (!$id) {

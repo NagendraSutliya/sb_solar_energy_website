@@ -5,6 +5,7 @@ import { Button } from '../components/ui/Button';
 import { motion, AnimatePresence } from 'framer-motion';
 import AnimatedBackground from '../components/AnimatedBackground';
 import { newsApi, type NewsItem } from '../services/api';
+import { getStoredNews, getNewsImage, saveStoredNews, DUMMY_SOLAR_NEWS_IMAGES, NEWS_UPDATED_EVENT } from '../data/newsStorage';
 
 const HERO_SLIDES = [
   {
@@ -187,48 +188,30 @@ const FeaturesSection = () => {
             {
               title: 'Get Upto ₹78,000 Subsidy',
               desc: 'Install solar at your home to reduce electricity bill by up to 90% and also get subsidy from the central government.',
-              icon: Zap,
-              img: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=600&auto=format&fit=crop&q=80',
-              tag: 'Govt Approved'
+              icon: Zap
             },
             {
               title: 'Customized Solutions',
               desc: 'Offering Innovative and Superior Solar Solutions for Residential, Commercial, and Industrial needs.',
-              icon: Shield,
-              img: 'https://images.unsplash.com/photo-1508873696983-2df570464756?w=600&auto=format&fit=crop&q=80',
-              tag: 'Tailored EPC'
+              icon: Shield
             },
             {
               title: 'Sustainable Future',
               desc: 'Illuminate your Sustainable Future System with or without a battery backup.',
-              icon: Sun,
-              img: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=600&auto=format&fit=crop&q=80',
-              tag: 'Clean Energy'
+              icon: Sun
             }
           ].map((feature, i) => (
-            <div key={i} className="min-w-[85vw] sm:min-w-[60vw] md:min-w-0 snap-center bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 group flex flex-col overflow-hidden">
-              <div className="relative h-44 sm:h-48 w-full bg-slate-100 overflow-hidden shrink-0">
-                <img 
-                  src={feature.img} 
-                  alt={feature.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                />
-                <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-xs text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                  {feature.tag}
+            <div key={i} className="min-w-[85vw] sm:min-w-[60vw] md:min-w-0 snap-center bg-white p-5 md:p-6 2xl:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
+              <div className="flex items-center space-x-3 md:space-x-4 mb-3 md:mb-5 2xl:mb-6">
+                <div className="h-10 w-10 md:h-12 md:w-12 2xl:h-14 2xl:w-14 shrink-0 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                  <feature.icon className="h-5 w-5 md:h-6 md:w-6 2xl:h-7 2xl:w-7 text-primary group-hover:text-white transition-colors duration-300" />
                 </div>
-                <div className="absolute -bottom-4 right-4 h-11 w-11 bg-white rounded-2xl shadow-md border border-slate-100 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
-                  <feature.icon className="h-5 w-5 text-primary group-hover:text-white transition-colors duration-300" />
-                </div>
+                <h3 className="text-base md:text-lg 2xl:text-xl font-bold text-slate-900">{feature.title}</h3>
               </div>
-              <div className="p-5 md:p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-base md:text-lg 2xl:text-xl font-bold text-slate-900 mb-2">{feature.title}</h3>
-                  <p className="text-slate-600 text-xs md:text-sm leading-relaxed mb-4">{feature.desc}</p>
-                </div>
-                <a href="tel:07023204664" className="text-primary font-bold text-xs md:text-sm inline-flex items-center group-hover:text-primary-hover transition-colors pt-2 border-t border-slate-100">
-                  Learn more <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
+              <p className="text-slate-600 text-xs md:text-base leading-relaxed mb-3 md:mb-5 2xl:mb-6">{feature.desc}</p>
+              <a href="tel:07023204664" className="text-primary font-bold text-xs md:text-sm inline-flex items-center group-hover:text-primary-hover transition-colors">
+                Learn more <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+              </a>
             </div>
           ))}
         </div>
@@ -377,42 +360,12 @@ const IndustrySection = () => {
 };
 
 const WHY_CHOOSE_US = [
-  { 
-    title: "25-Year Performance Warranty", 
-    desc: "Long-term peace of mind with our comprehensive linear performance guarantees on Tier-1 panels.", 
-    icon: Shield,
-    img: "https://images.unsplash.com/photo-1545209179-a5dc550496ac?w=500&auto=format&fit=crop&q=80"
-  },
-  { 
-    title: "Expert Installation", 
-    desc: "Our certified MNRE engineers ensure flawless, safe, and efficient setups with precision alignment.", 
-    icon: Settings,
-    img: "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=500&auto=format&fit=crop&q=80"
-  },
-  { 
-    title: "Govt. Subsidy Support", 
-    desc: "We handle the complete DISCOM paperwork to get you the maximum PM Surya Ghar central subsidies.", 
-    icon: FileText,
-    img: "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=500&auto=format&fit=crop&q=80"
-  },
-  { 
-    title: "Tier-1 Quality", 
-    desc: "We use only premium, globally-rated solar panels, micro-inverters, and high-gauge DC wiring.", 
-    icon: Award,
-    img: "https://images.unsplash.com/photo-1508873696983-2df570464756?w=500&auto=format&fit=crop&q=80"
-  },
-  { 
-    title: "Highest ROI", 
-    desc: "Maximize your energy savings with rapid payback periods as short as 3 years and zero bills.", 
-    icon: TrendingUp,
-    img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=500&auto=format&fit=crop&q=80"
-  },
-  { 
-    title: "24/7 Support", 
-    desc: "Round-the-clock technical assistance, IoT smart monitoring, and regular maintenance services.", 
-    icon: Phone,
-    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&auto=format&fit=crop&q=80"
-  }
+  { title: "25-Year Performance Warranty", desc: "Long-term peace of mind with our comprehensive performance guarantees.", icon: Shield },
+  { title: "Expert Installation", desc: "Our certified engineers ensure flawless, safe, and efficient setups.", icon: Settings },
+  { title: "Govt. Subsidy Support", desc: "We handle the paperwork to get you the maximum central subsidies.", icon: FileText },
+  { title: "Tier-1 Quality", desc: "We use only premium, globally-rated solar panels and inverters.", icon: Award },
+  { title: "Highest ROI", desc: "Maximize your energy savings and get the fastest return on investment.", icon: TrendingUp },
+  { title: "24/7 Support", desc: "Round-the-clock technical assistance and maintenance services.", icon: Phone }
 ];
 
 const WhyChooseUsSection = () => {
@@ -430,28 +383,14 @@ const WhyChooseUsSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 2xl:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 2xl:gap-8">
           {WHY_CHOOSE_US.map((feature, i) => (
-            <div key={i} className="flex flex-col rounded-3xl bg-slate-50 border border-slate-100 hover:border-primary/30 hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 group overflow-hidden">
-              <div className="relative h-40 w-full overflow-hidden bg-slate-200">
-                <img 
-                  src={feature.img} 
-                  alt={feature.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
-                <div className="absolute bottom-3 left-3 h-10 w-10 bg-white/95 backdrop-blur-xs rounded-xl flex items-center justify-center shadow-md text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                  <feature.icon className="h-5 w-5" />
-                </div>
+            <div key={i} className="flex flex-col items-center text-center p-3 sm:p-5 md:p-6 2xl:p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-primary/30 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group">
+              <div className="h-10 w-10 md:h-12 md:w-12 2xl:h-16 2xl:w-16 bg-white shadow-sm border border-slate-100 rounded-2xl flex items-center justify-center mb-4 md:mb-6 group-hover:bg-primary transition-colors duration-300">
+                <feature.icon className="h-5 w-5 md:h-6 md:w-6 2xl:h-8 2xl:w-8 text-primary group-hover:text-white transition-colors duration-300" />
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1.5 group-hover:text-primary transition-colors">{feature.title}</h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    {feature.desc}
-                  </p>
-                </div>
-              </div>
+              <h3 className="text-sm md:text-lg 2xl:text-xl font-bold text-slate-900 mb-1.5 md:mb-2">{feature.title}</h3>
+              <p className="text-slate-600 text-xs md:text-base leading-relaxed mb-3 md:mb-5 2xl:mb-6">{feature.desc}</p>
             </div>
           ))}
         </div>
@@ -595,64 +534,40 @@ const TestimonialsSection = () => {
   );
 };
 
-const DEFAULT_NEWS_POSTS: NewsItem[] = [
-  {
-    id: 1,
-    title: 'PM Surya Ghar Yojana 2026: Get ₹78,000 Direct Subsidy in Rajasthan',
-    brief: 'Under PM Surya Ghar Muft Bijli Yojana, homeowners can get up to ₹78,000 central financial assistance directly into their bank accounts. SB Solar handles the end-to-end DISCOM approval & net-metering process.',
-    image_url: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=800&auto=format&fit=crop&q=80',
-    category: 'Govt Subsidy',
-    link: '/emi-solar-plan',
-    is_active: 1,
-    created_at: '2026-11-20 10:00:00'
-  },
-  {
-    id: 2,
-    title: 'Next-Gen Bi-facial & TOPCon Solar Panels: Up to 30% Extra Power',
-    brief: 'SB Solar now installs Tier-1 dual-glass bifacial panels in Rajasthan that capture reflected sunlight from the roof surface, providing superior power generation even during hot peak summers.',
-    image_url: 'https://images.unsplash.com/photo-1508873696983-2df570464756?w=800&auto=format&fit=crop&q=80',
-    category: 'Technology',
-    link: '/products',
-    is_active: 1,
-    created_at: '2026-11-18 14:30:00'
-  },
-  {
-    id: 3,
-    title: 'Milestone: SB Solar Crosses 500+ Rooftop Installations in South Rajasthan',
-    brief: 'We are proud to announce the milestone of over 500 residential, commercial, and agricultural installations across Dungarpur, Banswara, Udaipur, and surrounding districts with 99.8% customer satisfaction.',
-    image_url: 'https://images.unsplash.com/photo-1545209179-a5dc550496ac?w=800&auto=format&fit=crop&q=80',
-    category: 'Milestone',
-    link: '/about',
-    is_active: 1,
-    created_at: '2026-11-15 09:15:00'
-  },
-  {
-    id: 4,
-    title: 'Zero Down Payment Solar Loans at 6.5% - Offset 100% of Your Electricity Bill',
-    brief: 'With partnerships across nationalized banks, residential rooftop solar is now 100% collateral-free. The money saved on your electricity bill covers your EMI from the very first month.',
-    image_url: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=800&auto=format&fit=crop&q=80',
-    category: 'Finance & EMI',
-    link: '/emi-solar-plan',
-    is_active: 1,
-    created_at: '2026-11-10 11:20:00'
-  }
-];
-
 const NewsAndUpdatesSection = () => {
   const navigate = useNavigate();
-  const [posts, setPosts] = useState<NewsItem[]>(DEFAULT_NEWS_POSTS);
+  // Read immediately from localStorage so admin additions/edits show instantly
+  const [posts, setPosts] = useState<NewsItem[]>(() => {
+    return getStoredNews().filter(p => p.is_active !== 0 && p.is_active !== false);
+  });
   const [isPaused, setIsPaused] = useState(false);
   const [selectedPost, setSelectedPost] = useState<NewsItem | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const refreshNews = () => {
+      const active = getStoredNews().filter(p => p.is_active !== 0 && p.is_active !== false);
+      setPosts(active);
+    };
+
+    // 1. Listen for instant event when news is added, edited, or deleted in Admin Portal
+    window.addEventListener(NEWS_UPDATED_EVENT, refreshNews);
+    window.addEventListener('storage', refreshNews);
+
+    // 2. Fetch fresh news from backend database if server is active
     newsApi.getAll()
       .then((res) => {
         if (res.success && res.data && res.data.length > 0) {
-          setPosts(res.data);
+          setPosts(res.data.filter(p => p.is_active !== 0 && p.is_active !== false));
+          saveStoredNews(res.data);
         }
       })
       .catch((err) => console.warn('Homepage news fetch note:', err.message));
+
+    return () => {
+      window.removeEventListener(NEWS_UPDATED_EVENT, refreshNews);
+      window.removeEventListener('storage', refreshNews);
+    };
   }, []);
 
   const handleCardClick = (post: NewsItem) => {
@@ -745,11 +660,11 @@ const NewsAndUpdatesSection = () => {
               {/* Image banner */}
               <div className="relative h-44 sm:h-48 w-full bg-slate-100 overflow-hidden shrink-0">
                 <img
-                  src={item.image_url || 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=800&auto=format&fit=crop&q=80'}
+                  src={getNewsImage(item.image_url, index)}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=800&auto=format&fit=crop&q=80';
+                    (e.target as HTMLImageElement).src = DUMMY_SOLAR_NEWS_IMAGES[index % DUMMY_SOLAR_NEWS_IMAGES.length];
                   }}
                 />
                 <div className="absolute top-3 left-3">
@@ -790,9 +705,12 @@ const NewsAndUpdatesSection = () => {
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden">
             <div className="relative h-52 w-full bg-slate-900">
               <img
-                src={selectedPost.image_url || 'https://images.unsplash.com/photo-1509391365360-2e959784a276?w=800&auto=format&fit=crop&q=80'}
+                src={getNewsImage(selectedPost.image_url, 0)}
                 alt={selectedPost.title}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = DUMMY_SOLAR_NEWS_IMAGES[0];
+                }}
               />
               <button
                 onClick={() => setSelectedPost(null)}

@@ -221,6 +221,35 @@ export const newsApi = {
     request<{ success: boolean; message: string }>(`/news/${id}`, { method: 'DELETE' }),
 };
 
+// ==================== UPLOAD API ====================
+export const uploadApi = {
+  uploadImage: async (base64OrFile: string | File): Promise<{ success: boolean; url: string }> => {
+    if (typeof base64OrFile === 'string') {
+      return request<{ success: boolean; url: string }>('/upload', {
+        method: 'POST',
+        body: JSON.stringify({ image: base64OrFile }),
+      });
+    } else {
+      const formData = new FormData();
+      formData.append('image', base64OrFile);
+      const url = `${API_BASE_URL}/upload`;
+      const res = await fetch(url, {
+        method: 'POST',
+        body: formData,
+      });
+      if (res.status === 404) {
+        const fallbackRes = await fetch(`${API_BASE_URL}/upload.php`, {
+          method: 'POST',
+          body: formData,
+        });
+        if (fallbackRes.ok) return fallbackRes.json();
+      }
+      if (!res.ok) throw new Error('Upload failed');
+      return res.json();
+    }
+  },
+};
+
 // Health Check
 export const checkBackendHealth = async () => {
   try {

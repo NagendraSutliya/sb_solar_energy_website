@@ -8,7 +8,7 @@ try {
             `id` INT AUTO_INCREMENT PRIMARY KEY,
             `title` VARCHAR(255) NOT NULL,
             `brief` TEXT NOT NULL,
-            `image_url` VARCHAR(500) DEFAULT NULL,
+            `image_url` MEDIUMTEXT DEFAULT NULL,
             `category` VARCHAR(100) DEFAULT 'Solar News',
             `link` VARCHAR(255) DEFAULT '',
             `is_active` TINYINT(1) DEFAULT 1,

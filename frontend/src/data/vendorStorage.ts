@@ -738,7 +738,7 @@ export const saveVendor = (vendorData: {
     businessType: vendorData.businessType || 'dealer',
     rating: vendorData.rating ?? 5.0,
     reviewCount: 1,
-    status: vendorData.status ?? 'Approved',
+    status: vendorData.status ?? 'Pending',
     tags: vendorData.tags && vendorData.tags.length > 0
       ? vendorData.tags
       : [typeLabels[vendorData.businessType || 'dealer'] || 'Channel Partner', 'PM Surya Ghar Subsidy', 'Verified Partner'],
